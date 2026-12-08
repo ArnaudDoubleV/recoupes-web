@@ -191,6 +191,7 @@ section[id] { scroll-margin-top: 96px; }
 .footer .brand { font-size: 16px; }
 .footer .x { color: var(--sun-2); font-weight: 500; }
 .footer nav { display: flex; gap: 24px; }
+.footer .foot-id { margin: 0; }
 
 /* ---------- maquettes d'outils (données fictives) ---------- */
 .win { background: #fff; border-radius: 14px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 30px 60px -20px rgba(20,20,30,.28), 0 0 0 1px rgba(0,0,0,.06); overflow: hidden; color: var(--ink); min-width: 620px; }
@@ -717,3 +718,11 @@ html, body { background: var(--night); }
 @media (max-width: 860px) { .hero .logos-row.mq .lgs { padding-inline: 24px; } }
 @media (max-width: 560px) { .hero .logos-row.mq .lgs { padding-inline: 20px; } }
 @media (max-width: 860px) { .hero .malt { align-self: center; } }
+
+/* ===== Repris du site de Kevin (08/12) ===== */
+/* Page jamais déplaçable à l'horizontale (pavé tactile Safari) ; bandeaux défilants rognés sans zone défilable */
+@supports (overflow: clip) { html, body { overflow-x: clip; } .hero .logos-row.mq, .tm-tk .tkrow { overflow: clip; } }
+/* Petits écrans : le bandeau de logos va jusqu'aux bords de l'écran, bords fondus */
+@media (max-width: 860px) {
+  .hero .logos-row.mq { width: calc(100% + 2 * var(--pad)); max-width: none; margin-inline: calc(-1 * var(--pad)); }
+}

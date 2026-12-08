@@ -83,8 +83,8 @@ document.querySelectorAll('.ev').forEach(s => ioEv.observe(s));
     } catch (e) { res({ w, h, x0: 0, y0: 0, x1: w - 1, y1: h - 1 }); } }; im.onerror = () => res(null); im.src = src; }));
   // compensation de poids visuel : logos compacts et massifs plus petits, logos fins et longs un peu plus grands
   const BOOST = { 'm6.svg': .62, 'koino.svg': .8, 'cdc-biodiversite.png': 1.35, 'cdc-habitat.webp': 1.3, 'proxxie.png': .8, 'hublo.svg': .8 };
-  const fit = () => { const ph = innerWidth < 561, tb = innerWidth < 861;
-    const A = ph ? 1400 : tb ? 1700 : 2100, MH = ph ? 28 : tb ? 32 : 38, MW = ph ? 104 : tb ? 120 : 148;
+  const fit = () => { const ph = innerWidth < 600; // tailles reprises du site de Kevin (08/12)
+    const A = ph ? 1500 : 2200, MH = ph ? 30 : 40, MW = ph ? 108 : 150;
     return Promise.all([...track.querySelectorAll('.lgs:not(.more) img')].map(async img => {
       const b = await measure(img.getAttribute('src')); if (!b) { img.style.visibility = 'visible'; return; }
       const bo = BOOST[img.getAttribute('src').split('/').pop()] || 1;
@@ -100,7 +100,7 @@ document.querySelectorAll('.ev').forEach(s => ioEv.observe(s));
     const setW = set.reduce((w, s) => w + s.getBoundingClientRect().width, 0); if (!setW) return;
     const k = Math.max(1, Math.ceil(row.clientWidth / setW));
     for (let n = 0; n < 2 * k - 1; n++) set.forEach(s => { const c = s.cloneNode(true); c.classList.add('more'); c.setAttribute('aria-hidden', 'true'); c.querySelector('img').alt = ''; track.append(c); });
-    track.style.animationDuration = (setW * k / (innerWidth < 600 ? 50 : 40)).toFixed(1) + 's';
+    track.style.animationDuration = (setW * k / (innerWidth < 600 ? 60 : 46)).toFixed(1) + 's';
   };
   const run = () => fit().then(layout);
   addEventListener('resize', () => { clearTimeout(window.__rl); window.__rl = setTimeout(run, 150); });
